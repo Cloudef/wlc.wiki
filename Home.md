@@ -41,23 +41,28 @@ int main(int argc, char *argv[])
 
 # Data types
 
-* wlc_compositor
-  Structure that holds all the state for other data types for single compositor.
-  Internally there however is still some global state, so it's not possible to create mutiple compositors at the time of writing.
+* **wlc_compositor**
 
-* wlc_output
-  Surfaces containing rendering context. You can also think these as a monitors.
-  Each monitor has single output, however output can in theory be anything where views could spawn.
-  Outputs have rendering context, mode information for clients and active resolution.
+Structure that holds all the state for other data types for single compositor.
+Internally there however is still some global state, so it's not possible to create mutiple compositors at the time of writing.
 
-* wlc_space
-  Holds views in output. These abstract the common workspace design seen in many window managers.
+* **wlc_output**
 
-* wlc_view
-  Also known as windows in other libraries. Surfaces which you can interact, resize and move.
+Surfaces containing rendering context. You can also think these as a monitors.
+Each monitor has single output, however output can in theory be anything where views could spawn.
+Outputs have rendering context, mode information for clients and active resolution.
 
-* wl_list
-  This is linked list type from wayland. This type will most likely go away and all the *_link functions as well.
+* **wlc_space**
+
+Holds views in output. These abstract the common workspace design seen in many window managers.
+
+* **wlc_view**
+
+Also known as windows in other libraries. Surfaces which you can interact, resize and move.
+
+* **wl_list**
+
+This is linked list type from wayland. This type will most likely go away and all the *_link functions as well.
 
 # Interface
 
@@ -67,9 +72,7 @@ There is also special "request" namespace, that tells you what the client or wlc
 
 All callbacks are optional, and thus can be leaved NULL if you don't want or need to handle something.
 
-## view
-
-### created
+### view.created
 
 New view was created and mapped to the space.
 You should perform whatever action you want to happen to new view here.
@@ -77,56 +80,50 @@ You should perform whatever action you want to happen to new view here.
 You may return false here, if allocation or setup for view related data failed. (out of memory)
 If false is returned, the view will be destroyed immediately.
 
-### destroyed
+### view.destroyed
 
 View that was previously created is now destroyed.
 Do your cleanup related to the view here and the relayouting that might happen after.
 
-### will_move_to_space
+### view.will_move_to_space
 
 The view will move to the given space.
 
-### request.geometry
+### view.request.geometry
 
 Wlc or client requests new geometry for view.
 Wlc calls this whenever you move or resize the window with mouse.
 
-### request.state
+### view.request.state
 
 Client requests the state to be applied to view.
 For example, when client wants fullscreen, it would request WLC_BIT_FULLSCREEN state.
 
-## keyboard
-
-### init
+### keyboard.init
 
 Client requested keyboard resource from compositor.
 This means view is ready to accept input.
 (This might go away, and view.created will be enough.)
 
-### key
+### keyboard.key
 
 Key press event, given arguments are key code, leds and modifiers at the time of press and state (pressed, released).
 You may return false in the callback to indicate that you don't want to pass the key to client.
 
 (There is currently no keysyms, so the codes are layout independant.)
 
-## pointer
-
-### button
+### pointer.button
 
 Button press event, given arguments are button and state (pressed, released)
 You may return false in the callback to indicate that you don't want to pass the button to client.
 
 (This function most likely will be changed to give current keyboard modifier state as well in arguments.)
 
-### motion
+### pointer.motion
 
 Pointer was moved to the location.
 
-## output
-
-### created
+### output.created
 
 New output was created.
 This is usually called when monitor is plugged.
@@ -134,35 +131,33 @@ This is usually called when monitor is plugged.
 You may return false here, if allocation or setup for output related data failed. (out of memory)
 If false is returned, the output will be destroyed immediately.
 
-### destroyed
+### output.destroyed
 
 Output was destroyed.
 This is usually called when monitor is removed.
 
 The views which were on the output, will be moved to previous output or unmapped if no outputs are left.
 
-### activated
+### output.activated
 
 Active output changed.
 The output might be NULL, if there is no outputs left.
 
-### resolution
+### output.resolution
 
 Resolution of output changed.
 (This might become a request.)
 
-## space
-
-### created
+### space.created
 
 New space was created.
 
-### destroyed
+### space.destroyed
 
 Space was destroyed.
 (You can't currently destroy spaces.)
 
-### activated
+### space.activated
 
 Active space changed.
 Might be NULL, if there is no outputs left.
@@ -170,7 +165,7 @@ Output must always have at least one space.
 
 # Functions
 
-## wlc_init
+### wlc_init
 
 Init library.
 This function must be called before calling anything else.
@@ -198,11 +193,11 @@ This also handles some arguments at the time of writing:
 --shm
   Force EGL clients to fallback to shm.
 
-## wlc_set_log_file
+### wlc_set_log_file
 
 Pass FILE* to where wlc will write output.
 
-## wlc_log / wlc_vlog
+### wlc_log / wlc_vlog
 
 Logging utilities.
 
