@@ -4,7 +4,7 @@ Provides high level interface for writing Wayland compositors.
 
 ## Public API
 
-wlc is still young and in development, the public API likely will change around a bit.
+Wlc is still young and in development, the public API likely will change around a bit.
 
 ```C
 // Basic wlc compositor
