@@ -68,7 +68,8 @@ This is linked list type from wayland. This type will most likely go away and al
 
 The meat of wlc is the wlc_interface struct that you implement to get callbacks for various events which you can then handle.
 Callbacks inside wlc_interface struct are namespaced by their intent, for example interface.view.created, would mean that wlc_view was created.
-There is also special "request" namespace, that tells you what the client or wlc wants to do, and you can then either perform that action, do something else or nothing.
+There is also special "request" namespace, that tells you what the client or wlc wants to do, and you can then either perform that action, do something else or nothing. 
+If the callback is not in "request" namespace, it means you can't prevent it. Some callbacks may have optional logic depending on return value however, which is documented.
 
 All callbacks are optional, and thus can be leaved NULL if you don't want or need to handle something.
 
@@ -88,6 +89,8 @@ Do your cleanup related to the view here and the relayouting that might happen a
 ### view.will_move_to_space
 
 The view will move to the given space.
+This request is called before the actual move.
+This means the wlc_view_get_space on view returns the space view currently is on.
 
 ### view.request.geometry
 
@@ -110,7 +113,7 @@ This means view is ready to accept input.
 Key press event, given arguments are key code, leds and modifiers at the time of press and state (pressed, released).
 You may return false in the callback to indicate that you don't want to pass the key to client.
 
-(There is currently no keysyms, so the codes are layout independant.)
+(There is currently no keysyms, so the codes are layout independent.)
 
 ### pointer.button
 
