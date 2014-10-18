@@ -16,6 +16,7 @@ view_created(struct wlc_compositor *compositor, struct wlc_view *view, struct wl
    wlc_view_set_state(view, WLC_BIT_ACTIVATED, true);
    wlc_view_position(view, 20, 20);
    wlc_view_bring_to_front(view);
+   wlc_compositor_focus_view(compositor, view);
 }
 
 int main(int argc, char *argv[])
@@ -101,12 +102,6 @@ Wlc calls this whenever you move or resize the window with mouse.
 
 Client requests the state to be applied to view.
 For example, when client wants fullscreen, it would request WLC_BIT_FULLSCREEN state.
-
-### keyboard.init
-
-Client requested keyboard resource from compositor.
-This means view is ready to accept input.
-(This might go away, and view.created will be enough.)
 
 ### keyboard.key
 
