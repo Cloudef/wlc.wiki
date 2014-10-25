@@ -87,11 +87,9 @@ If false is returned, the view will be destroyed immediately.
 View that was previously created is now destroyed.
 Do your cleanup related to the view here and the relayouting that might happen after.
 
-### view.will_move_to_space
+### view.switch_space
 
-The view will move to the given space.
-This request is called before the actual move.
-This means the wlc_view_get_space on view returns the space view currently is on.
+View switched space.
 
 ### view.request.geometry
 
