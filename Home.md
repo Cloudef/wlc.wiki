@@ -14,7 +14,7 @@ view_created(struct wlc_compositor *compositor, struct wlc_view *view, struct wl
 {
    printf("compositor (%p) created view (%p) on space (%p)\n", compositor, view, space);
    wlc_view_set_state(view, WLC_BIT_ACTIVATED, true);
-   wlc_view_position(view, 20, 20);
+   wlc_view_set_geometry(view, &(struct wlc_geometry){ { 20, 20 }, { 320, 320 } });
    wlc_view_bring_to_front(view);
    wlc_compositor_focus_view(compositor, view);
 }
@@ -27,15 +27,14 @@ int main(int argc, char *argv[])
       },
    };
 
-   if (!wlc_init(argc, argv))
+   if (!wlc_init(&interface, argc, argv))
       return EXIT_FAILURE;
 
    struct wlc_compositor *compositor;
-   if (!(compositor = wlc_compositor_new(&interface)))
+   if (!(compositor = wlc_compositor_new(NULL)))
       return EXIT_FAILURE;
 
-   wlc_compositor_run(compositor):
-   wlc_compositor_free(compositor);
+   wlc_run():
 }
 
 ```
@@ -106,14 +105,10 @@ For example, when client wants fullscreen, it would request WLC_BIT_FULLSCREEN s
 Key press event, given arguments are key code, leds and modifiers at the time of press and state (pressed, released).
 You may return false in the callback to indicate that you don't want to pass the key to client.
 
-(There is currently no keysyms, so the codes are layout independent.)
-
 ### pointer.button
 
 Button press event, given arguments are button and state (pressed, released)
 You may return false in the callback to indicate that you don't want to pass the button to client.
-
-(This function most likely will be changed to give current keyboard modifier state as well in arguments.)
 
 ### pointer.motion
 
@@ -176,7 +171,6 @@ For example libinput needs to be able to open the raw input devices from /dev/in
 which in most distros needs setgid to input group.
 
 For drm we need setsid root for drm drop/set master that allows tty switching to work.
-(This is not yet handled)
 
 If logind is used the binary does not need setuid/setgid.
 (Not yet option)
